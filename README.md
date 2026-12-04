@@ -70,10 +70,12 @@ cd agent-tandem
 # 1. Copy the helper scripts and register the Claude Code hooks (backs up settings.json first)
 node install.js --skill        # leave out --skill if you don't want the cursor-delegate skill
 
-# 2. Build and install the VS Code extension
-npx --yes @vscode/vsce package --allow-missing-repository
+# 2. Install the VS Code extension: download agent-tandem-0.2.0.vsix from Releases, or build it yourself
+npx --yes @vscode/vsce package
 code --install-extension agent-tandem-0.2.0.vsix
 ```
+
+A prebuilt `.vsix` is attached to every [release](https://github.com/AhmetCicek23/agent-tandem/releases).
 
 Reload VS Code (**Developer: Reload Window**) and click the two-faces icon in the activity bar.
 

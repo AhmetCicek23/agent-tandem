@@ -80,6 +80,6 @@
   },
   "scripts": {
     "setup": "node install.js --skill",
-    "package": "npx --yes @vscode/vsce package --allow-missing-repository"
+    "package": "npx --yes @vscode/vsce package"
   }
 }
