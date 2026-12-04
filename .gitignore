@@ -1,0 +1,9 @@
+*.vsix
+node_modules/
+*.tmp
+__pycache__/
+# runtime state (lives in ~/.claude/agent-panel, never in the repo)
+activity.json
+claude-limits.json
+cursor-usage.json
+history.jsonl

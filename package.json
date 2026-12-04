@@ -1,0 +1,85 @@
+{
+  "name": "agent-tandem",
+  "displayName": "Agent Tandem",
+  "description": "See your Claude Code and Cursor limits side by side, and which agent is working right now.",
+  "version": "0.2.0",
+  "publisher": "agent-tandem",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/AhmetCicek23/agent-tandem.git"
+  },
+  "homepage": "https://github.com/AhmetCicek23/agent-tandem#readme",
+  "bugs": {
+    "url": "https://github.com/AhmetCicek23/agent-tandem/issues"
+  },
+  "private": true,
+  "icon": "media/logo.png",
+  "engines": {
+    "vscode": "^1.90.0"
+  },
+  "categories": [
+    "Other",
+    "Visualization"
+  ],
+  "keywords": [
+    "claude",
+    "claude code",
+    "cursor",
+    "ai agents",
+    "usage",
+    "rate limits"
+  ],
+  "main": "./extension.js",
+  "activationEvents": [
+    "onStartupFinished"
+  ],
+  "contributes": {
+    "viewsContainers": {
+      "activitybar": [
+        {
+          "id": "agentPanel",
+          "title": "Agent Tandem",
+          "icon": "media/icon.svg"
+        }
+      ]
+    },
+    "views": {
+      "agentPanel": [
+        {
+          "type": "webview",
+          "id": "agentPanel.view",
+          "name": "Ajanlar"
+        }
+      ]
+    },
+    "commands": [
+      {
+        "command": "agentPanel.refresh",
+        "title": "Agent Tandem: Yenile",
+        "icon": "$(refresh)"
+      },
+      {
+        "command": "agentPanel.openCursorUsage",
+        "title": "Agent Tandem: Cursor kullanımını aç"
+      },
+      {
+        "command": "agentPanel.openClaudeUsage",
+        "title": "Agent Tandem: Claude kullanımını aç"
+      }
+    ],
+    "menus": {
+      "view/title": [
+        {
+          "command": "agentPanel.refresh",
+          "when": "view == agentPanel.view",
+          "group": "navigation"
+        }
+      ]
+    }
+  },
+  "scripts": {
+    "setup": "node install.js --skill",
+    "package": "npx --yes @vscode/vsce package --allow-missing-repository"
+  }
+}
